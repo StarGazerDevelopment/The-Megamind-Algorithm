@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>It Was Always There</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="page">
+      <header class="header">
+        <h1 class="title">It Was Always There</h1>
+        <p class="subtitle">Upload any image.</p>
+      </header>
+      <main class="main">
+        <div class="uploader">
+          <input id="fileInput" type="file" accept="image/*">
+          <label for="fileInput" class="button">Choose image</label>
+          <div class="hint">Drop an image anywhere</div>
+        </div>
+        <div class="stage">
+          <div class="canvas-wrap">
+            <canvas id="sourceCanvas"></canvas>
+            <canvas id="outputCanvas"></canvas>
+            <div id="processing" class="processing">
+              <div class="spinner"></div>
+              <div class="processing-text">Processing</div>
+            </div>
+            <div id="targetMissing" class="target-missing hidden">
+              <div class="card">
+                <div class="card-title">Target face not found</div>
+                <div class="card-body">Add <span class="code">image/target.png</span> or drop a target face.</div>
+                <input id="targetInput" type="file" accept="image/*">
+                <label for="targetInput" class="small-button">Upload target face</label>
+              </div>
+            </div>
+          </div>
+          <div class="controls hidden" id="controls">
+            <input id="reveal" type="range" min="0" max="100" value="50">
+          </div>
+        </div>
+      </main>
+      <footer class="footer">
+        <a href="#" class="gh"></a>
+      </footer>
+    </div>
+    <script src="./app.js" type="module"></script>
+  </body>
+  </html>
+
